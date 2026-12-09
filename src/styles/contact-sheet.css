@@ -1,0 +1,131 @@
+/* 手机端联系方式底部选择层（全局挂载） */
+.contact-sheet-root {
+    position: fixed;
+    inset: 0;
+    z-index: 10100;
+    isolation: isolate;
+}
+
+.contact-sheet-scrim {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+.contact-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 18px 18px 0 0;
+    background: #161515;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.16);
+    box-sizing: border-box;
+    animation: contact-sheet-up 0.22s ease-out;
+}
+
+@keyframes contact-sheet-up {
+    from { transform: translateY(18px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.contact-sheet-handle {
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: 999px;
+    background: rgba(244, 240, 234, 0.28);
+}
+
+.contact-sheet-title {
+    margin: 0 0 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.contact-sheet-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.contact-sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 14px;
+    background: #2a2420;
+    color: #f4f0ea;
+    border: 1px solid var(--line);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-sheet-item:active {
+    background: #14110f;
+}
+
+.contact-sheet-item--chat .contact-sheet-ico { color: #c2410c; }
+.contact-sheet-item--instagram .contact-sheet-ico { color: #e1306c; }
+
+.contact-sheet-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--brand);
+}
+
+.contact-sheet-ico svg,
+.contact-sheet-ico img {
+    width: 22px;
+    height: 22px;
+}
+
+.contact-sheet-ico img {
+    object-fit: contain;
+    display: block;
+}
+
+.contact-sheet-item--telegram .contact-sheet-ico { color: #229ed9; }
+.contact-sheet-item--x .contact-sheet-ico { color: var(--ink); }
+.contact-sheet-item--facebook .contact-sheet-ico { color: #1877f2; }
+.contact-sheet-item--messenger .contact-sheet-ico { color: #0084ff; }
+.contact-sheet-item--email .contact-sheet-ico { color: var(--ink); }
+
+.contact-sheet-cancel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 14px;
+    background: transparent;
+    color: #d4cdc4;
+    border: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (min-width: 961px) {
+    .contact-sheet-root {
+        display: none;
+    }
+}

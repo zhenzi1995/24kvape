@@ -1,0 +1,251 @@
+.order-success {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 16px 64px;
+}
+
+.order-success-hero {
+    text-align: center;
+    padding: 28px 20px 24px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.order-success-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: none;
+}
+
+.order-success-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+}
+
+.order-success-hero h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.order-success-hero p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.order-success-card {
+    margin-top: 16px;
+    padding: 18px 18px 8px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.order-success-card h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.order-success-bank {
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.order-success-hint {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.order-success-dl {
+    margin: 0;
+}
+
+.order-success-dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.order-success-dl dt {
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.order-success-dl dd {
+    margin: 0;
+    text-align: right;
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.order-success-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.order-success-item:first-of-type {
+    border-top: none;
+}
+
+.order-success-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.order-success-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.order-success-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-success-item-name {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.order-success-item-meta {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.order-success-item-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.order-success-totals {
+    margin: 8px 0 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+}
+
+.order-success-totals div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.order-success-totals .is-total {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.order-success-totals .is-total strong {
+    color: var(--brand);
+    font-size: 18px;
+}
+
+.order-success-address {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.order-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.order-success-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 168px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-success-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: none;
+}
+
+.order-success-primary:hover {
+    background: var(--brand-hover);
+}
+
+.order-success-secondary {
+    background: var(--card);
+    border: 1px solid var(--brand);
+    color: var(--brand);
+}
+
+.order-success-empty {
+    text-align: center;
+    padding: 64px 16px;
+}
+
+.order-success-empty h1 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.order-success-empty p {
+    margin: 0 0 20px;
+    color: var(--muted);
+}
+
+@media (max-width: 640px) {
+    .order-success {
+        padding: 16px 12px 48px;
+    }
+
+    .order-success-actions {
+        flex-direction: column;
+    }
+
+    .order-success-actions a {
+        width: 100%;
+        min-width: 0;
+    }
+}

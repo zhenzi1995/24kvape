@@ -1,0 +1,150 @@
+/* 手机端底部 Tab（淘宝式）——仅 ≤960px 显示 */
+.m-tabbar {
+    display: none;
+}
+
+@media (max-width: 960px) {
+    :root {
+        --m-tabbar-height: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .m-tabbar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 1300;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-around;
+        height: 62px;
+        padding: 5px;
+        border: 1px solid rgba(194, 65, 12, 0.7);
+        border-radius: 999px;
+        background: #14110f;
+        box-shadow:
+            inset 0 0 0 1px rgba(194, 65, 12, 0.45),
+            inset 0 0 16px 2px rgba(194, 65, 12, 0.62),
+            0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .m-tabbar-item {
+        position: relative;
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+        padding: 4px 2px;
+        border-radius: 999px;
+        color: #d4cdc4;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+            color var(--duration) var(--ease-out),
+            background var(--duration) var(--ease-out),
+            transform var(--duration-fast) var(--ease-soft);
+    }
+
+    .m-tabbar-item:active {
+        transform: scale(0.94);
+    }
+
+    .m-tabbar-item--button {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .m-tabbar-item.is-active {
+        color: #fff;
+        background: var(--brand);
+    }
+
+    .m-tabbar-item.is-active .m-tabbar-icon {
+        transform: translateY(-1px);
+    }
+
+    .m-tabbar-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        transition: transform var(--duration) var(--ease-out);
+    }
+
+    .m-tabbar-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+    }
+
+    .m-tabbar-icon svg[fill='none'] {
+        fill: none;
+        stroke: currentColor;
+    }
+
+    .m-tabbar-badge {
+        position: absolute;
+        top: -5px;
+        right: -10px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--brand);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 16px;
+        text-align: center;
+    }
+
+    .m-tabbar-label {
+        font-size: 10px;
+        line-height: 1.15;
+        font-weight: 500;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* 给页面底部留出 Tab 空间（仅有 Tab 时） */
+    body:has(.m-tabbar) {
+        padding-bottom: var(--m-tabbar-height, calc(78px + env(safe-area-inset-bottom, 0px)));
+    }
+
+    /* 有底栏时只收起大块链接/订阅，保留版权与政策链接，避免窄屏「尾部消失/乱版」 */
+    .footer-split {
+        display: none !important;
+    }
+
+    .footer {
+        display: block !important;
+        margin-top: 12px;
+    }
+
+    .footer-legal-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 手机端隐藏右侧浮窗面板（购物车/客服），保留回到顶部 */
+    .side-dock-panel {
+        display: none !important;
+    }
+
+    .side-dock {
+        display: flex !important;
+        right: 8px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 8px;
+    }
+}

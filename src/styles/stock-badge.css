@@ -1,0 +1,33 @@
+/* 商品卡标题旁：现货 / 预售（float，标题第二行从角标下方最左起） */
+.stock-status-badge {
+  float: left;
+  display: inline-flex;
+  align-items: center;
+  margin: 0.12em 6px 0 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.stock-status-badge.is-instock {
+  background: rgba(232, 248, 232, 0.96);
+  color: #2f7a2f;
+}
+
+.stock-status-badge.is-preorder {
+  background: rgba(255, 232, 163, 0.96);
+  color: #8a5a00;
+}
+
+@media (max-width: 768px) {
+  .store-catalog .stock-status-badge {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+}

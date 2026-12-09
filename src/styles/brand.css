@@ -1,0 +1,77 @@
+/* 24kvape brand logo */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    user-select: none;
+}
+
+.brand-logo-img {
+    display: block;
+    height: 40px;
+    width: auto;
+    max-width: 148px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+/* 内联 SVG 与 img 共用尺寸规则 */
+svg.brand-logo-img {
+    overflow: visible;
+}
+
+.brand-logo-img--mark-only {
+    display: none;
+}
+
+.brand-logo-mark {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    display: block;
+    object-fit: contain;
+}
+
+.brand-logo--login .brand-logo-img {
+    height: 40px;
+    max-width: 148px;
+}
+
+.brand-logo--login .brand-logo-mark {
+    width: 36px;
+    height: 36px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    text-decoration: none;
+    margin-right: 8px;
+    padding-left: 2px;
+}
+
+/* 窄屏仍显示完整 24kvape 字标，避免只剩小图标看不清 */
+@media (max-width: 900px) {
+    .brand-logo--nav .brand-logo-img--full {
+        display: block;
+        height: 30px;
+        max-width: 112px;
+    }
+
+    .brand-logo--nav .brand-logo-img--mark-only {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .brand-logo--nav .brand-logo-img--full {
+        height: 26px;
+        max-width: 96px;
+    }
+
+    .nav-logo {
+        margin-right: 0;
+    }
+}

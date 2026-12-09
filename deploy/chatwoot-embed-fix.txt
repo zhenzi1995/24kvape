@@ -1,0 +1,80 @@
+Chatwoot 客服窗打不开（打开后马上没了）
+========================================
+
+控制台典型报错：
+  Refused to display 'https://desk.lynkhex.com/' in a frame
+  because it set 'X-Frame-Options' to 'sameorigin'.
+
+根因（已在服务器侧核实）：
+  1) https://desk.lynkhex.com/widget  目前整站返回 404
+     → SDK 会建 iframe 加载 /widget?website_token=…，页面不存在
+  2) 响应头带 X-Frame-Options: SAMEORIGIN
+     → 就算有内容，浏览器也不允许在 24kvape.com 里嵌 desk.lynkhex.com
+
+前台改不了这两条。请在跑 Chatwoot 的那台机（desk.lynkhex.com / 1Panel）处理：
+
+────────────────────────────────────────
+A. 先让 /widget 返回 200 HTML
+────────────────────────────────────────
+在 Chatwoot 容器/主机上确认官方镜像完整（rails + 静态资源都在），
+nginx 不要只反代 /app、/api，至少要放行：
+
+  /widget
+  /packs/
+  /vite/
+  /api/v1/widget
+  /cable   （或 Action Cable / ws 路径）
+
+自检（本机或任意机器）：
+  curl -sI 'https://desk.lynkhex.com/widget' | head
+  # 期望：HTTP 200，Content-Type: text/html
+  # 现在：HTTP 404 + X-Frame-Options: SAMEORIGIN  ← 坏的
+
+若 Docker 安装：对照官方 docker-compose，确认没有把
+widget 路由指到错误 upstream，或漏挂 volume。
+
+────────────────────────────────────────
+B. 允许被 24kvape.com 嵌入（去 SAMEORIGIN）
+────────────────────────────────────────
+Chatwoot 正常 widget 页会自己放宽嵌入；若你在 1Panel/nginx
+又统一加了安全头，会对 /widget 覆盖成 SAMEORIGIN，必须改掉。
+
+在 desk.lynkhex.com 的 nginx（或 OpenResty）里，对 widget 单独处理，例如：
+
+  # 不要对 /widget 再 add_header X-Frame-Options SAMEORIGIN;
+  location ^~ /widget {
+      proxy_pass http://CHATWOOT_UPSTREAM;   # 改成你的 upstream
+      proxy_http_version 1.1;
+      proxy_set_header Host $host;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      # 允许店铺站嵌入；按实际域名增减
+      add_header Content-Security-Policy "frame-ancestors https://24kvape.com https://www.24kvape.com https://*.24kvape.com;" always;
+      # 明确不要再发 X-Frame-Options
+      proxy_hide_header X-Frame-Options;
+  }
+
+  location ^~ /packs/ {
+      proxy_pass http://CHATWOOT_UPSTREAM;
+      proxy_hide_header X-Frame-Options;
+  }
+
+改完后 reload nginx，再测：
+  curl -sI 'https://desk.lynkhex.com/widget' | rg -i 'HTTP/|x-frame|content-security|content-type'
+
+期望：
+  - HTTP 200
+  - 没有 X-Frame-Options: SAMEORIGIN（或仅 CSP frame-ancestors 含 24kvape.com）
+
+────────────────────────────────────────
+C. Website Token
+────────────────────────────────────────
+Chatwoot → Settings → Inboxes → Website → 复制 Website Token，
+与前台 NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN / brand.ts 一致。
+Inbox 删了重建后旧 token 会失效，需要同步前台。
+
+────────────────────────────────────────
+D. 前台侧
+────────────────────────────────────────
+店铺 CSP 已允许 frame-src https://desk.lynkhex.com。
+desk 修好 /widget + 嵌入头之后，客服窗即可正常打开，无需再改前台逻辑。

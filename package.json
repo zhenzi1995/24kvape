@@ -1,0 +1,52 @@
+{
+  "name": "24kvape-storefront",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "dev:webpack": "next dev -p 3000",
+    "dev:turbo": "next dev -p 3000 --turbopack",
+    "dev:clean": "rm -rf .next && next dev -p 3000",
+    "dev:reset": "lsof -ti:3000 | xargs kill -9 2>/dev/null || true; pkill -f 'next dev' 2>/dev/null || true; rm -rf .next && next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3030",
+    "lint": "next lint",
+    "clean": "rm -rf .next node_modules",
+    "build:static": "node scripts/build-static.mjs",
+    "serve:static": "node scripts/serve-static.mjs",
+    "compare:static": "node scripts/compare-static.mjs --auto",
+    "rebuild:hook": "node scripts/rebuild-hook.mjs",
+    "pack:deploy": "bash scripts/pack-deploy.sh"
+  },
+  "dependencies": {
+    "@logto/react": "4.0.14",
+    "@24kvape/storefront-core": "file:./packages/storefront-core",
+    "graphql": "16.10.0",
+    "graphql-request": "7.1.2",
+    "next": "^15.5.19",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "critters": "^0.0.25",
+    "eslint": "9.27.0",
+    "eslint-config-next": "^15.5.19",
+    "typescript": "5.8.3"
+  },
+  "browserslist": {
+    "production": [
+      "chrome >= 120",
+      "firefox >= 120",
+      "safari >= 17",
+      "edge >= 120"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

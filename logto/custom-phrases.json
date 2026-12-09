@@ -1,0 +1,258 @@
+{
+  "en": {
+    "description": {
+      "no_account": "No registration or password needed —",
+      "create_account": "just enter your email to continue",
+      "auto_agreement": "By signing in or continuing, you agree to our ",
+      "agree_with_terms": "I have read and agree to the ",
+      "terms_of_use": "Terms of Use",
+      "privacy_policy": "Privacy Policy",
+      "and": "and",
+      "sign_in_to_your_account": "Sign in to your account"
+    },
+    "action": {
+      "create_account": "just enter your email to continue",
+      "create": "Continue"
+    }
+  },
+  "zh-CN": {
+    "description": {
+      "no_account": "无需注册、无需密码 —",
+      "create_account": "输入邮箱即可继续",
+      "auto_agreement": "登录或继续即表示您同意我们的",
+      "agree_with_terms": "我已阅读并同意",
+      "terms_of_use": "使用条款",
+      "privacy_policy": "隐私政策",
+      "and": "和",
+      "sign_in_to_your_account": "登录你的账号"
+    },
+    "action": {
+      "create_account": "输入邮箱即可继续",
+      "create": "继续"
+    }
+  },
+  "ja": {
+    "description": {
+      "no_account": "登録もパスワードも不要 —",
+      "create_account": "メールアドレスを入力するだけ",
+      "auto_agreement": "ログインまたは続行すると、",
+      "agree_with_terms": "以下に同意したものとみなされます：",
+      "terms_of_use": "利用規約",
+      "privacy_policy": "プライバシーポリシー",
+      "and": "および",
+      "sign_in_to_your_account": "アカウントにログイン"
+    },
+    "action": {
+      "create_account": "メールアドレスを入力するだけ",
+      "create": "続行"
+    }
+  },
+  "de": {
+    "description": {
+      "no_account": "Keine Registrierung, kein Passwort —",
+      "create_account": "einfach E-Mail eingeben und weiter",
+      "auto_agreement": "Mit der Anmeldung oder dem Fortfahren stimmen Sie unseren ",
+      "agree_with_terms": "Ich habe gelesen und stimme zu: ",
+      "terms_of_use": "Nutzungsbedingungen",
+      "privacy_policy": "Datenschutzrichtlinie",
+      "and": "und",
+      "sign_in_to_your_account": "Melden Sie sich an"
+    },
+    "action": {
+      "create_account": "einfach E-Mail eingeben und weiter",
+      "create": "Weiter"
+    }
+  },
+  "fr": {
+    "description": {
+      "no_account": "Pas d’inscription, pas de mot de passe —",
+      "create_account": "entrez simplement votre e-mail",
+      "auto_agreement": "En vous connectant ou en continuant, vous acceptez nos ",
+      "agree_with_terms": "J'ai lu et j'accepte les ",
+      "terms_of_use": "Conditions d'utilisation",
+      "privacy_policy": "Politique de confidentialité",
+      "and": "et",
+      "sign_in_to_your_account": "Connectez-vous à votre compte"
+    },
+    "action": {
+      "create_account": "entrez simplement votre e-mail",
+      "create": "Continuer"
+    }
+  },
+  "es": {
+    "description": {
+      "no_account": "Sin registro ni contraseña —",
+      "create_account": "solo introduce tu email para continuar",
+      "auto_agreement": "Al iniciar sesión o continuar, aceptas nuestros ",
+      "agree_with_terms": "He leído y acepto los ",
+      "terms_of_use": "Términos de uso",
+      "privacy_policy": "Política de privacidad",
+      "and": "y",
+      "sign_in_to_your_account": "Inicia sesión en tu cuenta"
+    },
+    "action": {
+      "create_account": "solo introduce tu email para continuar",
+      "create": "Continuar"
+    }
+  },
+  "pt-PT": {
+    "description": {
+      "no_account": "Sem registo nem palavra-passe —",
+      "create_account": "basta introduzir o seu e-mail",
+      "auto_agreement": "Ao iniciar sessão ou continuar, concorda com os nossos ",
+      "agree_with_terms": "Li e concordo com os ",
+      "terms_of_use": "Termos de utilização",
+      "privacy_policy": "Política de privacidade",
+      "and": "e",
+      "sign_in_to_your_account": "Inicie sessão na sua conta"
+    },
+    "action": {
+      "create_account": "basta introduzir o seu e-mail",
+      "create": "Continuar"
+    }
+  },
+  "it": {
+    "description": {
+      "no_account": "Niente registrazione né password —",
+      "create_account": "inserisci solo la tua email",
+      "auto_agreement": "Accedendo o continuando, accetti i nostri ",
+      "agree_with_terms": "Ho letto e accetto i ",
+      "terms_of_use": "Termini di utilizzo",
+      "privacy_policy": "Informativa sulla privacy",
+      "and": "e",
+      "sign_in_to_your_account": "Accedi al tuo account"
+    },
+    "action": {
+      "create_account": "inserisci solo la tua email",
+      "create": "Continua"
+    }
+  },
+  "pl-PL": {
+    "description": {
+      "no_account": "Bez rejestracji i hasła —",
+      "create_account": "wystarczy podać e-mail",
+      "auto_agreement": "Logując się lub kontynuując, akceptujesz nasze ",
+      "agree_with_terms": "Przeczytałem i akceptuję ",
+      "terms_of_use": "Warunki korzystania",
+      "privacy_policy": "Politykę prywatności",
+      "and": "oraz",
+      "sign_in_to_your_account": "Zaloguj się na konto"
+    },
+    "action": {
+      "create_account": "wystarczy podać e-mail",
+      "create": "Kontynuuj"
+    }
+  },
+  "cs": {
+    "description": {
+      "no_account": "Bez registrace a hesla —",
+      "create_account": "stačí zadat e-mail",
+      "auto_agreement": "Přihlášením nebo pokračováním souhlasíte s našimi ",
+      "agree_with_terms": "Přečetl(a) jsem a souhlasím s ",
+      "terms_of_use": "Podmínkami použití",
+      "privacy_policy": "Zásadami ochrany osobních údajů",
+      "and": "a",
+      "sign_in_to_your_account": "Přihlaste se ke svému účtu"
+    },
+    "action": {
+      "create_account": "stačí zadat e-mail",
+      "create": "Pokračovat"
+    }
+  },
+  "hu": {
+    "description": {
+      "no_account": "Nincs regisztráció, nincs jelszó —",
+      "create_account": "csak add meg az e-mailed",
+      "auto_agreement": "A bejelentkezéssel vagy folytatással elfogadja a ",
+      "agree_with_terms": "Elolvastam és elfogadom a ",
+      "terms_of_use": "Felhasználási feltételeket",
+      "privacy_policy": "Adatvédelmi irányelveket",
+      "and": "és a",
+      "sign_in_to_your_account": "Jelentkezz be a fiókodba"
+    },
+    "action": {
+      "create_account": "csak add meg az e-mailed",
+      "create": "Folytatás"
+    }
+  },
+  "ro": {
+    "description": {
+      "no_account": "Fără înregistrare, fără parolă —",
+      "create_account": "introdu doar e-mailul",
+      "auto_agreement": "Prin autentificare sau continuare, sunteți de acord cu ",
+      "agree_with_terms": "Am citit și sunt de acord cu ",
+      "terms_of_use": "Termenii de utilizare",
+      "privacy_policy": "Politica de confidențialitate",
+      "and": "și",
+      "sign_in_to_your_account": "Autentifică-te în cont"
+    },
+    "action": {
+      "create_account": "introdu doar e-mailul",
+      "create": "Continuați"
+    }
+  },
+  "bg": {
+    "description": {
+      "no_account": "Без регистрация и парола —",
+      "create_account": "просто въведете имейла си",
+      "auto_agreement": "С влизане или продължаване приемате нашите ",
+      "agree_with_terms": "Прочетох и приемам ",
+      "terms_of_use": "Условията за ползване",
+      "privacy_policy": "Политиката за поверителност",
+      "and": "и",
+      "sign_in_to_your_account": "Влезте в акаунта си"
+    },
+    "action": {
+      "create_account": "просто въведете имейла си",
+      "create": "Продължи"
+    }
+  },
+  "sl": {
+    "description": {
+      "no_account": "Brez registracije in gesla —",
+      "create_account": "vnesite le e-pošto",
+      "auto_agreement": "Z vpisom ali nadaljevanjem se strinjate z našimi ",
+      "agree_with_terms": "Prebral/-a sem in se strinjam z ",
+      "terms_of_use": "Pogoji uporabe",
+      "privacy_policy": "Pravilnikom o zasebnosti",
+      "and": "in",
+      "sign_in_to_your_account": "Prijavite se v račun"
+    },
+    "action": {
+      "create_account": "vnesite le e-pošto",
+      "create": "Nadaljuj"
+    }
+  },
+  "sk": {
+    "description": {
+      "no_account": "Bez registrácie a hesla —",
+      "create_account": "stačí zadať e-mail",
+      "auto_agreement": "Prihlásením alebo pokračovaním súhlasíte s našimi ",
+      "agree_with_terms": "Prečítal(a) som a súhlasím s ",
+      "terms_of_use": "Podmienkami používania",
+      "privacy_policy": "Zásadami ochrany súkromia",
+      "and": "a",
+      "sign_in_to_your_account": "Prihláste sa do účtu"
+    },
+    "action": {
+      "create_account": "stačí zadať e-mail",
+      "create": "Pokračovať"
+    }
+  },
+  "hr": {
+    "description": {
+      "no_account": "Bez registracije i lozinke —",
+      "create_account": "samo unesite e-mail",
+      "auto_agreement": "Prijavom ili nastavkom prihvaćate naše ",
+      "agree_with_terms": "Pročitao/la sam i prihvaćam ",
+      "terms_of_use": "Uvjete korištenja",
+      "privacy_policy": "Pravila privatnosti",
+      "and": "i",
+      "sign_in_to_your_account": "Prijavite se na račun"
+    },
+    "action": {
+      "create_account": "samo unesite e-mail",
+      "create": "Nastavi"
+    }
+  }
+}

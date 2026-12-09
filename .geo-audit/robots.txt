@@ -1,0 +1,14 @@
+User-Agent: *
+Allow: /
+Allow: /api/brand/
+Disallow: /api/
+Disallow: /search
+Disallow: /*/search
+Disallow: /cart
+Disallow: /checkout
+Disallow: /*/cart
+Disallow: /*/checkout
+Disallow: /*/user
+Disallow: /*/user/
+
+Sitemap: https://lynkvape.com/sitemap_index.xml

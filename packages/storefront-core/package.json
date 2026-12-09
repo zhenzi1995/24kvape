@@ -1,0 +1,22 @@
+{
+  "name": "@24kvape/storefront-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared Saleor storefront business layer (API, cart, auth hooks, contexts). Skins own UI.",
+  "sideEffects": false,
+  "exports": {
+    "./lib/*": "./src/lib/*",
+    "./sdk": "./src/sdk/index.ts",
+    "./sdk/*": "./src/sdk/*",
+    "./hooks/*": "./src/hooks/*",
+    "./contexts/*": "./src/contexts/*"
+  },
+  "peerDependencies": {
+    "@logto/react": "^4.0.0",
+    "graphql": "^16.0.0",
+    "graphql-request": "^7.0.0",
+    "next": "^15.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  }
+}

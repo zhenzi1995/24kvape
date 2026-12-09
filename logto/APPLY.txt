@@ -1,0 +1,44 @@
+Logto 控制台配置清单
+========================================
+
+截图页是 Logto 托管登录，不是店面 LoginPanel。店面 /user 入口页已含自动建号文案 + 条款链接 + PC 海报侧栏；真正改「还没有账号？注册」和托管页左右分栏要在 Logto 里改。
+
+一、Sign-in experience（必做）
+1. Console → Sign-in experience → Terms
+   - Terms of use URL: https://24kvape.com/policies/terms
+   - Privacy policy URL: https://24kvape.com/policies/privacy
+   - Agree to terms policy: Automatic（登录/继续即同意，满足 Google 合规展示）
+2. Branding（PC 左侧海报）
+   - Logo / favicon 用店面同一套
+   - 先部署店面，确保海报可访问：
+     https://24kvape.com/branding/login-poster.png
+   - Custom CSS：整段粘贴 store/logto/sign-in-exp.partial.json 里的 customCss
+     （≥960px：左海报 / 右登录卡；主按钮品牌橙）
+3. Languages
+   - 启用：en, zh-CN, ja, de, fr, es, pt-PT, it, pl-PL, cs, hu, ro, bg, sl, sk, hr
+   - 与上线渠道语言对齐（含浏览器中文 zh-CN）
+   - Auto-detect 打开；默认语言 en
+
+二、Custom phrases（必做）
+路径：Sign-in experience → Content → Languages → 各语言 Edit
+把 store/logto/custom-phrases.json 中对应语言的 description / action 键贴进去。
+重点键：
+- description.no_account（替换「还没有账号？」）
+- action.create_account（替换「注册」）
+- description.auto_agreement / terms_of_use / privacy_policy
+
+三、Management API（可选批量）
+PUT /api/custom-phrases/{languageTag}
+PATCH /api/sign-in-exp
+需 M2M 应用权限；密钥不要写入仓库。
+
+四、店面侧已做
+- LoginPanel：自动建号提示 + 条款链接 + PC 左侧 AI 海报
+- 海报静态资源：public/branding/login-poster.png
+- 登录跳转会带 ui_locales=当前界面语言
+
+五、关闭「启用用户注册」后（推荐）
+- Console → Sign-in experience → Sign-up / Sign-in → Enable user registration：OFF
+- 页面不再出现 Create account；Custom CSS 会在登录卡下方显示：
+  「No registration or password needed — just your email.」
+- 店面顶栏未登录文案：Just your email / No password · No registration

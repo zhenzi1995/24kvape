@@ -1,0 +1,131 @@
+/* 政策页独立样式，避免引入整包 index.css 引发布局/水合冲突 */
+.policy-page {
+  max-width: 720px;
+  margin: 24px auto 48px;
+  padding: 0 16px;
+  color: var(--ink);
+}
+
+.policy-page h1 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.policy-page h2 {
+  font-size: 16px;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+
+.policy-lead {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.policy-section p,
+.policy-page > p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.policy-section ul {
+  margin: 0 0 12px;
+  padding-left: 1.25em;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.policy-section li {
+  margin-bottom: 6px;
+}
+
+.policy-faq-list {
+  margin: 16px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.policy-faq-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 0 14px;
+}
+
+.policy-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.policy-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.policy-faq-item summary::after {
+  content: '+';
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.policy-faq-item[open] summary::after {
+  content: '−';
+}
+
+.policy-faq-item p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.policy-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 28px 0 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.policy-nav a {
+  color: #c2340a;
+  text-decoration: none;
+}
+
+.policy-nav a:hover {
+  text-decoration: underline;
+}
+
+.policy-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #c2340a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.policy-contact-btn:hover {
+  background: #a32c08;
+}

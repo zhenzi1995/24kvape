@@ -1,0 +1,250 @@
+/* Tax free 固定左侧；仅右侧区域横向滚动 */
+
+.strip {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffaf6 0%, #fff5ee 100%);
+  border: 1px solid #ffe4d4;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 顶部：宽度随内容，不拉满整行，无末尾竖线 */
+.stripFit {
+  width: fit-content !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: rgba(20, 18, 16, 0.28);
+  border-radius: 1px;
+}
+
+.fixed {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.scroll {
+  position: relative;
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow: hidden !important;
+}
+
+.scrollHasLeft::before,
+.scrollHasRight::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scrollHasLeft::before {
+  left: 0;
+  background: linear-gradient(90deg, #fff5ee 30%, transparent);
+}
+
+.scrollHasRight::after {
+  right: 0;
+  background: linear-gradient(270deg, #fff5ee 30%, transparent);
+}
+
+.track {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1px 24px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  white-space: nowrap;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #ffd7c4;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--brand);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(251, 74, 20, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow:hover {
+  background: var(--paper);
+  border-color: #fb4a14;
+}
+
+.arrowLeft {
+  left: 0;
+}
+
+.arrowRight {
+  right: 0;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* 不可回滚时左侧竖线，避免空白 */
+.edgeLine {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  z-index: 2;
+  width: 2px;
+  height: 16px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+  background: rgba(20, 18, 16, 0.35);
+  pointer-events: none;
+}
+
+.edgeLineRight {
+  left: auto;
+  right: 8px;
+}
+
+.badge {
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid #ffd7c4;
+  color: var(--brand-hover);
+  box-shadow: 0 1px 0 rgba(251, 74, 20, 0.06);
+  box-sizing: border-box;
+  line-height: 1.2;
+  white-space: nowrap !important;
+}
+
+.badgeText {
+  display: inline-block;
+  max-width: 9.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ico {
+  display: block;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+.tax {
+  background: var(--card);
+  border-color: #b7d9d6;
+  color: var(--brand);
+}
+
+.cod {
+  background: var(--card);
+  border-color: #fb4a14;
+  color: var(--brand);
+}
+
+.ship {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+  .strip,
+  .stripFit {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start;
+    gap: 6px !important;
+    width: fit-content !important;
+    max-width: calc(100% - 20px) !important;
+    margin: 6px 10px !important;
+    padding: 5px 8px !important;
+    border-radius: 8px !important;
+    background: #111 !important;
+    border-color: #111 !important;
+    overflow: visible !important;
+  }
+
+  .divider {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .badge {
+    padding: 4px 8px !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .badgeText {
+    max-width: none !important;
+    font-size: 12px !important;
+    color: inherit !important;
+  }
+
+  .tax,
+  .cod,
+  .ship {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #fff !important;
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/lib/*": [
+        "./packages/storefront-core/src/lib/*"
+      ],
+      "@/sdk": [
+        "./packages/storefront-core/src/sdk/index.ts"
+      ],
+      "@/sdk/*": [
+        "./packages/storefront-core/src/sdk/*"
+      ],
+      "@/hooks/*": [
+        "./packages/storefront-core/src/hooks/*"
+      ],
+      "@/contexts/*": [
+        "./packages/storefront-core/src/contexts/*"
+      ],
+      "@24kvape/storefront-core/*": [
+        "./packages/storefront-core/src/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    ".next-build/types/**/*.ts",
+    "packages/storefront-core/src/**/*.ts",
+    "packages/storefront-core/src/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".static-build",
+    ".ssr-compare",
+    "static-dist",
+    "static-dist.new",
+    "static-dist.prev"
+  ]
+}

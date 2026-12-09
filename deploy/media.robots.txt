@@ -1,0 +1,4 @@
+# 放到 media.24kvape.com 站点根目录（Saleor media / CDN 源站）
+# 解决 GSC：media.24kvape.com/robots.txt 404
+User-agent: *
+Allow: /

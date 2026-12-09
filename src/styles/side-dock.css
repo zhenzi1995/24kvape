@@ -1,0 +1,247 @@
+.side-dock {
+    position: fixed;
+    right: max(12px, calc((100vw - var(--site-max, 1280px)) / 2 - 68px));
+    bottom: 24px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+/* Store / 详情页宽屏：贴视口右缘展示，避开内容区结算栏 */
+@media (min-width: 1201px) {
+    .side-dock--rail-page {
+        right: 12px;
+    }
+}
+
+.side-dock-panel,
+.side-dock-top {
+    pointer-events: auto;
+}
+
+.side-dock-panel {
+    display: flex;
+    flex-direction: column;
+    width: 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #161515;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.side-dock-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #9c948b;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, filter 0.15s ease;
+}
+
+.side-dock-item:hover {
+    background: #2a2420;
+    color: #f4f0ea;
+}
+
+.side-dock-item + .side-dock-item {
+    border-top: 1px solid var(--line);
+}
+
+.side-dock-item[data-id='chat'],
+.side-dock-item[data-id='telegram'],
+.side-dock-item[data-id='facebook'],
+.side-dock-item[data-id='instagram'],
+.side-dock-item[data-id='whatsapp'],
+.side-dock-item[data-id='x'] {
+    color: #9c948b;
+}
+
+.side-dock-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #161515;
+    box-shadow: none;
+    color: #9c948b;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.side-dock-top:hover {
+    background: #2a2420;
+    color: #f4f0ea;
+}
+
+.side-dock-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+.side-dock-icon svg,
+.side-dock-icon img {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.side-dock-icon img {
+    object-fit: contain;
+    display: block;
+}
+
+.side-dock-label {
+    display: none;
+}
+
+.side-dock-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    min-width: 14px;
+    height: 14px;
+    padding: 0 3px;
+    border-radius: 7px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+/* 隐藏 Chatwoot 默认气泡，改由右侧浮栏唤起 */
+.woot--bubble-holder {
+    display: none !important;
+}
+
+/* SDK 未正式打开前隐藏半透明虚影 */
+body:not(.chatwoot-open) .woot-widget-holder {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.chatwoot-instant-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2147483000;
+    width: min(380px, calc(100vw - 24px));
+    height: min(560px, calc(100vh - 32px));
+}
+
+.chatwoot-instant-panel[hidden] {
+    display: none !important;
+}
+
+.chatwoot-instant-panel__card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    border: 1px solid var(--line);
+}
+
+.chatwoot-instant-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--brand);
+    color: #fff;
+}
+
+.chatwoot-instant-panel__title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.chatwoot-instant-panel__close {
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.chatwoot-instant-panel__body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fafafa;
+}
+
+.chatwoot-instant-panel__spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--line);
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: chatwootSpin 0.7s linear infinite;
+}
+
+@keyframes chatwootSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .chatwoot-instant-panel {
+        inset: 0;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100vh;
+        max-height: 100dvh;
+        margin: 0;
+    }
+
+    .chatwoot-instant-panel__card {
+        border-radius: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .chatwoot-instant-panel__header {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .side-dock {
+        display: none;
+    }
+}
+
